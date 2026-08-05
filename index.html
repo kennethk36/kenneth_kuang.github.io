@@ -1996,17 +1996,17 @@
   </div>
   <div class="pd-section">
     <p class="pd-section-label">Drone Altitude Experiments</p>
-    <p style="margin-bottom:0.75rem">Filmed the same parking lot at 150ft, 250ft, and 350ft (FAA ceiling: 400ft). Default settings work well at 150ft — at higher altitudes, lowering confidence and raising image size recovers most of the missed detections:</p>
+    <p style="margin-bottom:0.75rem">Filmed the same parking lot at 150ft, 250ft, and 350ft (FAA ceiling: 400ft). Default settings work well at 150ft, at higher altitudes, lowering confidence and raising image size recovers most of the missed detections:</p>
     <ul class="pd-bullets">
       <li><strong>150ft</strong> — conf=0.35, imgsz=640: very reliable at baseline, no tuning needed</li>
       <li><strong>250ft</strong> — conf=0.20, imgsz=960: recovered most missed detections vs. default settings</li>
       <li><strong>350ft</strong> — conf=0.15, imgsz=1280: improved significantly, still a viable operating altitude</li>
     </ul>
-    <p style="margin-top:0.5rem">350ft is the practical ceiling. Camera angle matters too — top-down detects far better than angled shots, since COCO was trained on ground-level photos not aerial perspectives.</p>
+    <p style="margin-top:0.5rem">350ft is the practical ceiling. Camera angle matters, top-down detects far better than angled shots, since COCO was trained on ground-level photos not aerial perspectives.</p>
   </div>
   <div class="pd-section">
     <p class="pd-section-label">Takeaway</p>
-    <p>The real output wasn't a detection pipeline — it was a clear mental model of which inference parameters matter, when to pull them, and what the tradeoffs cost. Confidence and image size have the biggest practical impact; IoU matters most when scene density is high. Those findings directly inform how to deploy detection in any real-world autonomous system.</p>
+    <p>The real output was a clear mental model of which inference parameters matter, when to pull them, and what the tradeoffs cost. Confidence and image size have the biggest practical impact; IoU matters most when scene density is high. Those findings directly inform how to deploy detection in any real-world autonomous system.</p>
   </div>
   <div class="pd-section">
     <p class="pd-section-label">Demo</p>
@@ -2024,7 +2024,7 @@
   <div class="pd-header">
     <div class="pd-num">Project 02</div>
     <h2 class="pd-title">FPV Drone</h2>
-    <p class="pd-summary">Designed and 3D-printed a custom FPV drone frame from scratch in Fusion 360 — three full structural iterations, a mid-build electronics pivot, and a first flight on V3.</p>
+    <p class="pd-summary">Designed and 3D-printed a custom FPV drone frame from scratch in Fusion 360, three full structural iterations, a mid-build electronics pivot, and a first flight on V3.</p>
     <div class="pd-tags">
       <span class="proj-tag">Fusion 360</span>
       <span class="proj-tag">3D Printing</span>
@@ -2034,7 +2034,7 @@
   </div>
   <div class="pd-section">
     <p class="pd-section-label">Problem / Goal</p>
-    <p>Design, fabricate, and fly a fully custom FPV drone — no kit frame, no template. Every structural decision had to be made from scratch: arm geometry, motor spacing, wire routing, and electronics integration. The constraint was the school's 3D printer, which only stocked PLA — a denser, more brittle material than the carbon fiber or nylon typically used in drone frames — meaning weight and stiffness had to be carefully managed through geometry rather than material selection.</p>
+    <p>Design, fabricate, and fly a fully custom FPV drone. Every structural decision had to be made from scratch: arm geometry, motor spacing, wire routing, and electronics integration. The constraint was the school's 3D printer, which only stocked PLA — a denser, more brittle material than the carbon fiber or nylon typically used in drone frames — meaning weight and stiffness had to be carefully managed through geometry rather than material selection.</p>
   </div>
   <div class="pd-section">
     <p class="pd-section-label">Structural Engineering</p>
@@ -2044,16 +2044,16 @@
       <li><strong>P</strong> — thrust load per motor arm (force from propeller under full throttle)</li>
       <li><strong>L</strong> — arm length from root to motor mount (fixed by motor spacing requirements)</li>
       <li><strong>E</strong> — Young's modulus of PLA (~3.5 GPa), a material constant we couldn't change</li>
-      <li><strong>I</strong> — second moment of area of the arm cross-section — the one variable fully under our control</li>
+      <li><strong>I</strong> — second moment of area of the arm cross-section, the one variable fully under our control</li>
     </ul>
-    <p style="margin-top:0.75rem">Since L and E were effectively fixed, reducing deflection meant maximizing I — the cross-sectional moment of inertia. For a rectangular cross-section, I = bh³/12, meaning arm height h has a cubic effect on stiffness. V3 increased arm height significantly over V2, which eliminated the flex and vibration that had made V2 unflyable.</p>
+    <p style="margin-top:0.75rem">Since L and E were effectively fixed, reducing deflection meant maximizing I, the cross-sectional moment of inertia. For a rectangular cross-section, I = bh³/12, meaning arm height h has a cubic effect on stiffness. V3 increased arm height significantly over V2, which eliminated the flex and vibration that had made V2 unflyable.</p>
   </div>
   <div class="pd-section">
     <p class="pd-section-label">Iterations</p>
 
     <div style="margin-bottom:1.5rem">
       <p style="font-family:var(--sans);font-weight:700;font-size:0.72rem;color:var(--accent);margin-bottom:0.4rem">V1 — Prop Clearance &amp; Wire Routing</p>
-      <p style="margin-bottom:0.75rem">First iteration was too compact — arms were too short and the frame had no internal channels for wire routing. Propellers clipped the frame under load. No wire management meant a tangled build that was impossible to troubleshoot. Grounded before first flight attempt.</p>
+      <p style="margin-bottom:0.75rem">First iteration was too compact, arms were too short and the frame had no internal channels for wire routing. Propellers clipped the frame under load. No wire management meant a tangled build that was impossible to troubleshoot. Grounded before first flight attempt.</p>
       <div class="pd-media-grid" style="margin-top:0">
         <div class="pd-media-slot">
           <img src="drone-v1a.jpg" onerror="this.style.display='none'">
@@ -2066,7 +2066,7 @@
 
     <div style="margin-bottom:1.5rem">
       <p style="font-family:var(--sans);font-weight:700;font-size:0.72rem;color:var(--accent);margin-bottom:0.4rem">V2 — Structural Flex &amp; Vibration</p>
-      <p style="margin-bottom:0.75rem">Extended the arms for proper prop clearance and added wire routing channels. However, the arms were designed too thin to reduce weight — the small cross-sectional height meant I was low, making deflection under thrust unacceptably high. At full throttle the arms would flex and vibrate, feeding oscillations back into the flight controller and making stable flight impossible.</p>
+      <p style="margin-bottom:0.75rem">Extended the arms for proper prop clearance and added wire routing channels. However, the arms were designed too thin to reduce weight and the small cross-sectional height meant I was low, making deflection under thrust unacceptably high. At full throttle the arms would flex and vibrate, feeding oscillations back into the flight controller and making stable flight impossible.</p>
       <div class="pd-media-grid" style="margin-top:0">
         <div class="pd-media-slot">
           <img src="drone-v2a.jpg" onerror="this.style.display='none'">
@@ -2093,22 +2093,22 @@
   <div class="pd-section">
     <p class="pd-section-label">Electronics &amp; Hardware</p>
     <ul class="pd-bullets">
-      <li>Originally wired with 4 individual ESCs — discovered mid-build that the flight controller's signal protocol was incompatible with the individual ESC firmware. Pivoted to a 4-in-1 ESC stack, which solved the compatibility issue and consolidated the wiring significantly</li>
-      <li>Rerouted all power and signal wires cleanly through the frame channels — this turned out to be critical for troubleshooting across iterations, as messy wiring had hidden connection failures in V1</li>
+      <li>Originally wired with 4 individual ESCs, I discovered mid-build that the flight controller's signal protocol was incompatible with the individual ESC firmware. Pivoted to a 4-in-1 ESC stack, which solved the compatibility issue and consolidated the wiring significantly</li>
+      <li>Rerouted all power and signal wires cleanly through the frame channels, this turned out to be critical for troubleshooting across iterations, as messy wiring had hidden connection failures in V1</li>
       <li>Full component stack: flight controller (FC), 4-in-1 ESC, brushless motors, LiPo battery, FPV camera, and video transmitter (VTX)</li>
-      <li>FPV video chain: the camera feeds a live analog signal directly into the VTX, which broadcasts on a 5.8 GHz frequency to a set of FPV goggles — giving a real-time first-person view of the flight with near-zero latency. The VTX also connects to the FC, which can inject on-screen display (OSD) data — battery voltage, throttle %, and orientation — overlaid on the video feed so you can monitor telemetry without looking away from the goggles</li>
+      <li>FPV video chain: the camera feeds a live analog signal directly into the VTX, which broadcasts on a 5.8 GHz frequency to a set of FPV goggles, giving a real-time first-person view of the flight with near-zero latency. The VTX also connects to the FC, which can inject on-screen display (OSD) data — battery voltage, throttle %, and orientation — overlaid on the video feed so you can monitor telemetry without looking away from the goggles</li>
     </ul>
   </div>
   <div class="pd-section">
     <p class="pd-section-label">Limitations &amp; Constraints</p>
     <ul class="pd-bullets">
-      <li>PLA-only constraint from the school printer meant working around ~1.24 g/cm³ density — significantly heavier than carbon fiber or nylon alternatives used in most performance FPV builds</li>
+      <li>PLA-only constraint from the school printer meant working around ~1.24 g/cm³ density, significantly heavier than carbon fiber or nylon alternatives used in most performance FPV builds</li>
       <li>Flight time limited to ~3 minutes due to the weight penalty of the PLA frame on the battery</li>
     </ul>
   </div>
   <div class="pd-section">
     <p class="pd-section-label">Results</p>
-    <p>V3 achieved stable, controllable first flight with ~3 minutes flight time. The iteration process produced clear, engineering-justified improvements at each step — from geometry fixes, to stiffness analysis, to a full electronics pivot. A future iteration would use a lighter material (nylon or carbon fiber) to extend flight time and reduce structural mass budget.</p>
+    <p>V3 achieved stable, controllable first flight with ~3 minutes flight time. The iteration process produced clear, engineering-justified improvements at each step, from geometry fixes, to stiffness analysis, to a full electronics pivot. A future iteration would use a lighter material (nylon or carbon fiber) to extend flight time and reduce structural mass budget.</p>
   </div>
 
   <div class="pd-section">
@@ -2143,7 +2143,7 @@
   <div class="pd-header">
     <div class="pd-num">Project 03</div>
     <h2 class="pd-title">Turret Defense System</h2>
-    <p class="pd-summary">Autonomous face-tracking turret using OpenCV and a pan/tilt servo system — detects and tracks faces in real time, with a laser locked to the target centroid and an Arduino closing the control loop.</p>
+    <p class="pd-summary">Autonomous face-tracking turret using OpenCV and a pan/tilt servo system, detects and tracks faces in real time, with a laser locked to the target centroid and an Arduino closing the control loop.</p>
     <div class="pd-tags">
       <span class="proj-tag">OpenCV</span>
       <span class="proj-tag">Arduino</span>
@@ -2154,14 +2154,14 @@
   </div>
   <div class="pd-section">
     <p class="pd-section-label">Problem / Goal</p>
-    <p>Build a fully autonomous turret that detects a human face, tracks it in real time, and keeps a laser locked on target — no human input once running. The challenge was closing the full loop from camera frame to physical servo movement fast enough to feel responsive, using only a webcam, an Arduino, and two servo motors.</p>
+    <p>Build a fully autonomous turret that detects a human face, tracks it in real time, and keeps a laser locked on target. The challenge was closing the full loop from camera frame to physical servo movement fast enough to feel responsive, using only a webcam, an Arduino, and two servo motors.</p>
   </div>
   <div class="pd-section">
     <p class="pd-section-label">Hardware</p>
     <ul class="pd-bullets">
-      <li>Pan/tilt bracket with two metal gear servo motors — metal gears chosen over plastic to handle the torque load of the camera + laser assembly without stripping</li>
+      <li>Pan/tilt bracket with two metal gear servo motors, metal gears chosen over plastic to handle the torque load of the camera + laser assembly without stripping</li>
       <li>Arduino receives angle commands over serial and writes PWM signals to each servo using the Servo library</li>
-      <li>Laser diode mounted rigidly to the camera assembly so both point in the same direction — no separate alignment needed</li>
+      <li>Laser diode mounted rigidly to the camera assembly so both point in the same direction</li>
       <li>Python script on the host machine runs OpenCV, computes corrections, and sends commands to the Arduino at each frame</li>
     </ul>
     <div class="pd-media-grid" style="margin-top:1.25rem">
@@ -2174,8 +2174,8 @@
     <p class="pd-section-label">System Architecture</p>
     <p style="margin-bottom:0.75rem">Three coupled layers — perception, control, and actuation — running in a continuous loop:</p>
     <ul class="pd-bullets">
-      <li><strong>Perception:</strong> webcam feed processed by OpenCV Haar Cascade — tries frontal face first, falls back to profile cascade (and mirrored profile) so tracking survives head turns. Requires 2 consecutive detections before locking on, filtering out single-frame false positives</li>
-      <li><strong>Control:</strong> face centroid is smoothed with an exponential weighted moving average (α=0.25) before being fed into the PD controller — raw pixel coordinates jump frame-to-frame, smoothing stabilizes the servo commands</li>
+      <li><strong>Perception:</strong> webcam feed processed by OpenCV Haar Cascade, tries frontal face first, falls back to profile cascade (and mirrored profile) so tracking survives head turns. Requires 2 consecutive detections before locking on, filtering out single-frame false positives</li>
+      <li><strong>Control:</strong> face centroid is smoothed with an exponential weighted moving average (α=0.25) before being fed into the PD controller, raw pixel coordinates jump frame-to-frame, smoothing stabilizes the servo commands</li>
       <li><strong>Actuation:</strong> two metal gear servo motors on a pan/tilt bracket physically move the camera and laser assembly to chase the target. Arduino receives angle + laser state over serial each frame and writes PWM to each servo</li>
     </ul>
   </div>
@@ -2213,9 +2213,9 @@
   <div class="pd-section">
     <p class="pd-section-label">Challenges</p>
     <ul class="pd-bullets">
-      <li>Haar Cascade detection accuracy degrades significantly at distance — face resolution drops below the detector's minimum size, causing detection to drop out. A deep learning based detector (like a lightweight YOLO model) would extend the effective tracking range</li>
-      <li>Serial communication latency between the Python script and Arduino added lag to the control loop — partially mitigated by reducing frame resolution on the detection pass</li>
-      <li>PD tuning required careful balancing — Kp too high caused oscillation, Kd too high over-damped and made tracking sluggish. Final values (Kp=0.07, Kd=0.005) were found by testing on a live target; a structured Ziegler–Nichols sweep would formalize this next time</li>
+      <li>Haar Cascade detection accuracy degrades significantly at distance, face resolution drops below the detector's minimum size, causing detection to drop out. A deep learning based detector (like a lightweight YOLO model) would extend the effective tracking range</li>
+      <li>Serial communication latency between the Python script and Arduino added lag to the control loop, partially mitigated by reducing frame resolution on the detection pass</li>
+      <li>PD tuning required careful balancing, Kp too high caused oscillation, Kd too high over-damped and made tracking sluggish. Final values (Kp=0.07, Kd=0.005) were found by testing on a live target; a structured Ziegler–Nichols sweep would formalize this next time</li>
     </ul>
   </div>
 </div>
